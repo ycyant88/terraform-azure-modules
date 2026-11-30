@@ -1,0 +1,14 @@
+[
+  {
+    "name": "model_references",
+    "description": "Agent model references keyed by gateway deployment name. Selection is explicit; existence does not establish inference readiness."
+  },
+  {
+    "name": "name",
+    "description": "Name of the project-scoped connection."
+  },
+  {
+    "name": "resource_id",
+    "description": "ARM resource ID of the project-scoped connection."
+  }
+]

@@ -1,0 +1,121 @@
+[
+  {
+    "name": "timeouts",
+    "type": "object({\n    create = optional(string, \"90m\")\n    read   = optional(string, \"5m\")\n    update = optional(string, \"90m\")\n    delete = optional(string, \"90m\")\n  })",
+    "description": "Connection operation timeouts. Set to null to use provider defaults.\n\n- `create` - Create timeout.\n- `read` - Read timeout.\n- `update` - Update timeout.\n- `delete` - Delete timeout.\n",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "name",
+    "type": "string",
+    "description": "THIS IS A VARIABLE USED FOR A PREVIEW SERVICE/FEATURE, MICROSOFT MAY NOT PROVIDE SUPPORT FOR THIS, PLEASE CHECK THE PRODUCT DOCS FOR CLARIFICATION. Project connection name: 3-33 alphanumeric, underscore or hyphen characters, starting with an alphanumeric character.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "category",
+    "type": "string",
+    "description": "Case-sensitive ARM connection category; any nonblank value is accepted. Known categories at authoring time are documented by the 2025-04-01-preview ARM reference, plus Foundry's ApiManagement and AzureStorageAccount extensions. Examples include AzureOpenAI, AIServices, CognitiveSearch, AzureBlob, CosmosDb, OpenAI, ApiKey, CustomKeys, Git and ContainerRegistry. Other categories use the common body and caller metadata; verify support and required properties for the selected service and API version.",
+    "default": "\"ApiManagement\"",
+    "required": false
+  },
+  {
+    "name": "credentials",
+    "type": "map(string)",
+    "description": "Sensitive, ephemeral credentials using exact ARM field names. Passed only through AzAPI's write-only sensitive_body; never put secrets in metadata or target. Defaults to empty.\n\n- AAD, None, ProjectManagedIdentity: no entries.\n- ApiKey, AccountKey: key.\n- AccessKey: accessKeyId and secretAccessKey.\n- ManagedIdentity: optional clientId and resourceId of a user-assigned managed identity.\n- OAuth2: clientId and clientSecret; optional authUrl, developerToken, password, refreshToken, tenantId, username as required by the service.\n- PAT: pat. SAS: sas.\n- ServicePrincipal: clientId, clientSecret and tenantId.\n- UsernamePassword: username and password; optional securityToken.\n- CustomKeys: arbitrary nonempty key/value entries, wrapped as credentials.keys.\n\nSupply at plan and apply, and increment credentials_version when rotating or changing credentials. Category-specific authentication and authorization remain the caller's responsibility.\n",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "audience",
+    "type": "string",
+    "description": "THIS IS A VARIABLE USED FOR A PREVIEW SERVICE/FEATURE, MICROSOFT MAY NOT PROVIDE SUPPORT FOR THIS, PLEASE CHECK THE PRODUCT DOCS FOR CLARIFICATION. Entra token-acquisition resource URI for the gateway (api:// or https://), not a JWT audience GUID or a /.default scope.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "metadata",
+    "type": "map(string)",
+    "description": "Nonsecret service-specific ARM metadata. AzureStorageAccount, CosmosDb and CognitiveSearch default ApiType to Azure; pass ResourceId and location as needed for the target, plus ApiVersion for Search when required. Values are strings; JSON-encode structured metadata. APIM reserves models and deploymentInPath for its typed catalog inputs. Metadata is persisted in state and must not contain credentials.",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "retry",
+    "type": "object({\n    error_message_regex  = optional(list(string), [\"IfMatchPreconditionFailed\", \"RequestConflict\", \"CannotDeleteResource\", \"provisioning state is not terminal\", \"nested resources exist\"])\n    interval_seconds     = optional(number)\n    max_interval_seconds = optional(number)\n  })",
+    "description": "Retry configuration for the connection.\n\n- `error_message_regex` - Patterns matching errors to retry.\n- `interval_seconds` - Initial retry interval in seconds.\n- `max_interval_seconds` - Maximum retry interval in seconds.\n",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "parent_id",
+    "type": "string",
+    "description": "THIS IS A VARIABLE USED FOR A PREVIEW SERVICE/FEATURE, MICROSOFT MAY NOT PROVIDE SUPPORT FOR THIS, PLEASE CHECK THE PRODUCT DOCS FOR CLARIFICATION. ARM resource ID of the existing Microsoft.CognitiveServices/accounts/projects project that owns the connection.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "target",
+    "type": "string",
+    "description": "Connection target required by the selected service, without embedded credentials. For ApiManagement this must be an HTTPS Chat Completions base URL without query, fragment, trailing slash, deployment path or operation. Other ARM categories accept service-specific targets, not necessarily HTTPS URLs.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "is_shared_to_all",
+    "type": "bool",
+    "description": "Optional ARM isSharedToAll override. Null preserves category behavior: ApiManagement explicitly sends false; other categories omit the property and leave sharing to the API. This does not grant service access or configure identities.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "resource_types",
+    "type": "object({\n    cognitiveservices_accounts_projects_connections = optional(string, \"Microsoft.CognitiveServices/accounts/projects/connections@2025-04-01-preview\")\n  })",
+    "description": "AzAPI resource types and API versions owned by this submodule.\n\n- `cognitiveservices_accounts_projects_connections` - Project connection type and API version. The preview default follows Microsoft's APIM connection sample; the ApiManagement/ProjectManagedIdentity contract is absent from the published schema.\n",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "auth_type",
+    "type": "string",
+    "description": "ARM authentication discriminator. Defaults to ProjectManagedIdentity; at authoring time, only ApiManagement is known to support it, but the module does not restrict it by category. Other values are AAD, AccessKey, AccountKey, ApiKey, CustomKeys, ManagedIdentity, None, OAuth2, PAT, SAS, ServicePrincipal and UsernamePassword. Verify service support for the selected category; accepting a value is not proof of runtime support.",
+    "default": "\"ProjectManagedIdentity\"",
+    "required": false
+  },
+  {
+    "name": "credentials_version",
+    "type": "string",
+    "description": "Nonsecret credential revision. Change this value whenever credentials change so AzAPI sends the write-only credentials on update. The revision is stored in state; credentials are not.",
+    "default": "\"1\"",
+    "required": false
+  },
+  {
+    "name": "enable_telemetry",
+    "type": "bool",
+    "description": "This variable controls whether or not telemetry is enabled for the module.\nFor more information see <https://aka.ms/avm/telemetryinfo>.\nIf it is set to false, then no telemetry will be collected.\n",
+    "default": "true",
+    "required": false
+  },
+  {
+    "name": "location",
+    "type": "string",
+    "description": "Azure region for the module's telemetry deployment. May be null only when telemetry is disabled.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "models",
+    "type": "map(object({\n    model_name    = string\n    model_version = optional(string, \"\")\n    model_format  = optional(string, \"OpenAI\")\n  }))",
+    "description": "THIS IS A VARIABLE USED FOR A PREVIEW SERVICE/FEATURE, MICROSOFT MAY NOT PROVIDE SUPPORT FOR THIS, PLEASE CHECK THE PRODUCT DOCS FOR CLARIFICATION.\n\nStatic models keyed by the gateway deployment name accepted in the request body.\n\n- `model_name` - Nonblank underlying model name.\n- `model_version` - Optional underlying model version; defaults to an empty string.\n- `model_format` - Model provider format; defaults to OpenAI.\n\nAt least one model is required for ApiManagement; omit models for other categories. Agents select connectionName/gatewayDeploymentName, not the underlying model name.\n",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "ignore_body_changes",
+    "type": "object({\n    cognitiveservices_accounts_projects_connections = optional(list(string), [])\n  })",
+    "description": "Body-relative dot paths ignored on the connection. Ignored configuration is not sent to Azure; changes take effect only after apply.\n\n- `cognitiveservices_accounts_projects_connections` - Connection body paths. Defaults to `[]` (send all properties). Ignore whole lists, not individual indices.\n",
+    "default": "{}",
+    "required": false
+  }
+]
