@@ -1,0 +1,22 @@
+module "avm-res-cognitiveservices-account" {
+  source                    = "Azure/avm-res-cognitiveservices-account/azurerm"
+  version                   = "0.15.0"
+  audience                  = var.audience
+  auth_type                 = var.auth_type
+  category                  = var.category
+  credentials               = var.credentials
+  credentials_version       = var.credentials_version
+  enable_telemetry          = var.enable_telemetry
+  ignore_body_changes       = var.ignore_body_changes
+  is_shared_to_all          = var.is_shared_to_all
+  location                  = var.location
+  metadata                  = var.metadata
+  models                    = var.models
+  name                      = var.name
+  parent_id                 = var.parent_id
+  resource_types            = var.resource_types
+  retry                     = var.retry
+  schema_validation_enabled = var.schema_validation_enabled
+  target                    = var.target
+  timeouts                  = var.timeouts
+}
