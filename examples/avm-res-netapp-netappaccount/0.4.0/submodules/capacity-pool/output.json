@@ -1,0 +1,10 @@
+[
+  {
+    "name": "name",
+    "description": "The name of the Azure Netapp Files Capacity Pool"
+  },
+  {
+    "name": "resource_id",
+    "description": "The Resource ID of the Azure Netapp Files Capacity Pool"
+  }
+]

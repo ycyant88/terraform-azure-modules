@@ -1,0 +1,184 @@
+[
+  {
+    "name": "authorization_key",
+    "type": "string",
+    "description": "The authorization key for the connection. This field is required only if the type is an `ExpressRoute` connection",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "dpd_timeout_seconds",
+    "type": "string",
+    "description": "The dead peer detection timeout of this connection in seconds. Changing this forces a new resource to be created.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "ingress_nat_rule_resource_ids",
+    "type": "list(string)",
+    "description": "A list of the ingress NAT Rule Ids.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "local_azure_ip_address_enabled",
+    "type": "bool",
+    "description": "Use private local Azure IP for the connection. Changing this forces a new resource to be created.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "lock",
+    "type": "object({\n    kind = string\n    name = optional(string, null)\n  })",
+    "description": "Controls the Resource Lock configuration for this resource. The following properties can be specified:\n\n- `kind` - (Required) The type of lock. Possible values are `\\\"CanNotDelete\\\"` and `\\\"ReadOnly\\\"`.\n- `name` - (Optional) The name of the lock. If not specified, a name will be generated based on the `kind` value. Changing this forces the creation of a new resource.\n",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "routing_weight",
+    "type": "number",
+    "description": "The routing weight. Defaults to 10",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "name",
+    "type": "string",
+    "description": "Connection name",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "custom_bgp_addresses",
+    "type": "object({\n    primary   = string\n    secondary = optional(string, null)\n  })",
+    "description": "Custom APIPA Adresses for BGP\n\n- `primary` - (Required) - A single IP address that is part of the `azurerm_virtual_network_gateway` ip_configuration (first one)\n- `secondary` - (Optional) - A single IP address that is part of the `azurerm_virtual_network_gateway` ip_configuration (second one). Configure in an Active/Active Gateway setting.\n",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "enable_telemetry",
+    "type": "bool",
+    "description": "This variable controls whether or not telemetry is enabled for the module.\nFor more information see https://aka.ms/avm/telemetry.\nIf it is set to false, then no telemetry will be collected.\n",
+    "default": "true",
+    "required": false
+  },
+  {
+    "name": "traffic_selector_policy",
+    "type": "map(object({\n    local_address_cidrs  = list(string)\n    remote_address_cidrs = list(string)\n  }))",
+    "description": "CIDR blocks for traffic selectors\n\n- `local_address_cidrs` - Required - List of local address CIDRs.\n- `remote_address_cidrs` - Required - List of Remote Address CIDRs.\n",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "use_policy_based_traffic_selectors",
+    "type": "bool",
+    "description": "If true, policy-based traffic selectors are enabled for this connection. Enabling policy-based traffic selectors requires an ipsec_policy block.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "ipsec_policy",
+    "type": "map(object({\n    dh_group         = string\n    ike_encryption   = string\n    ike_integrity    = string\n    ipsec_encryption = string\n    ipsec_integrity  = string\n    pfs_group        = string\n    sa_datasize      = optional(string)\n    sa_lifetime      = optional(string)\n\n  }))",
+    "description": "CIDR blocks for traffic selectors\n\n-  `dh_group `              - (Required) - The DH group used in IKE phase 1 for initial SA. Valid options are `DHGroup1`, `DHGroup14`, `DHGroup2`, `DHGroup2048`, `DHGroup24`, `ECP256`, `ECP384`, or `None`.\n-  `ike_encryption`         - (Required) - The IKE encryption algorithm. Valid options are `AES128`, `AES192`, `AES256`, `DES`, `DES3`, `GCMAES128`, or `GCMAES256`.\n-  `ike_integrity`          - (Required) - The IKE integrity algorithm. Valid options are `GCMAES128`, `GCMAES256`, `MD5`, `SHA1`, `SHA256`, or `SHA384`.\n-  `ipsec_encryption`       - (Required) - The IPSec encryption algorithm. Valid options are `AES128`, `AES192`, `AES256`, `DES`, `DES3`, `GCMAES128`, `GCMAES192`, `GCMAES256`, or `None`.\n-  `ipsec_integrity`        - (Required) - The IPSec integrity algorithm. Valid options are `GCMAES128`, `GCMAES192`, `GCMAES256`, `MD5`, `SHA1`, or `SHA256`.\n-  `pfs_group`              - (Required) - The DH group used in IKE phase 2 for new child SA. Valid options are `ECP256`, `ECP384`, `PFS1`, `PFS14`, `PFS2`, `PFS2048`, `PFS24`, `PFSMM`, or `None`.\n-  `sa_datasize`            - (Optional) - The IPSec SA payload size in KB. Must be at least `1024` KB. Defaults to `102400000` KB.\n-  `sa_lifetime`            - (Optional) - The IPSec SA lifetime in seconds. Must be at least `300` seconds. Defaults to `27000` seconds.\n\n",
+    "default": "{}",
+    "required": false
+  },
+  {
+    "name": "location",
+    "type": "string",
+    "description": "Azure region where the resource should be deployed.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "resource_group_name",
+    "type": "string",
+    "description": "The resource group where the resources will be deployed.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "shared_key",
+    "type": "string",
+    "description": "value of the shared key for both ends of the connection.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "type",
+    "type": "string",
+    "description": "The type of connection. Must be one of 'Vnet2Vnet', 'ExpressRoute', or 'IPsec'.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "virtual_network_gateway_resource_id",
+    "type": "string",
+    "description": "The ID of the Azure Virtual Network Gateway to connect to.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "connection_mode",
+    "type": "string",
+    "description": "Possible values are Default, InitiatorOnly and ResponderOnly. Defaults to Default",
+    "default": "\"Default\"",
+    "required": false
+  },
+  {
+    "name": "express_route_gateway_bypass",
+    "type": "bool",
+    "description": "If `true`, data packets will bypass ExpressRoute Gateway for data forwarding This is only valid for ExpressRoute connections",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "local_network_gateway_resource_id",
+    "type": "string",
+    "description": "The ID of the Azure Local Network Gateway to connect to when creating a Site-to-Site connection.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "tags",
+    "type": "map(string)",
+    "description": "(Optional) Tags of the resource.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "connection_protocol",
+    "type": "string",
+    "description": "Possible values are `IKEv1` and `IKEv2`. Defaults to `IKEv2`. Changing this forces a new resource to be created. -> Note: Only valid for IPSec connections on virtual network gateways with SKU `VpnGw1`, `VpnGw2`, `VpnGw3`, `VpnGw1AZ`, `VpnGw2AZ` or `VpnGw3AZ`.",
+    "default": "\"IKEv2\"",
+    "required": false
+  },
+  {
+    "name": "egress_nat_rule_resource_ids",
+    "type": "list(string)",
+    "description": "A list of the egress NAT Rule Ids.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "enable_bgp",
+    "type": "bool",
+    "description": "If true, BGP (Border Gateway Protocol) is enabled for this connection. Defaults to `false`.",
+    "default": "false",
+    "required": false
+  },
+  {
+    "name": "express_route_circuit_resource_id",
+    "type": "string",
+    "description": "The ID of the Express Route Circuit when creating an ExpressRoute connection (i.e. when `type` is `ExpressRoute`). The Express Route Circuit can be in the same or in a different subscription. Changing this forces a new resource to be created.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "private_link_fast_path_enabled",
+    "type": "bool",
+    "description": "Bypass the Express Route gateway when accessing private-links. When enabled `express_route_gateway_bypass` must be set to `true`.  Defaults to `false`.",
+    "default": "false",
+    "required": false
+  }
+]

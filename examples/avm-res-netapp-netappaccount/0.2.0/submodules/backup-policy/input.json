@@ -1,0 +1,65 @@
+[
+  {
+    "name": "account",
+    "type": "object({\n    resource_id = string\n  })",
+    "description": "  (Required) The Azure NetApp Files Account Resource ID, into which the Backup Policy will be created.\n\n  - resource_id - The Azure NetApp Files Account Resource ID.\n",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "daily_backups_to_keep",
+    "type": "number",
+    "description": "(Required) The number of daily backups to keep. Defaults to 2.",
+    "default": "2",
+    "required": false
+  },
+  {
+    "name": "enable_telemetry",
+    "type": "bool",
+    "description": "This variable controls whether or not telemetry is enabled for the module.\nFor more information see <https://aka.ms/avm/telemetryinfo>.\nIf it is set to false, then no telemetry will be collected.\n",
+    "default": "true",
+    "required": false
+  },
+  {
+    "name": "location",
+    "type": "string",
+    "description": "Azure region where the resource should be deployed.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "name",
+    "type": "string",
+    "description": "(Required) The name of the backup policy.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "enabled",
+    "type": "bool",
+    "description": "(Required) Whether the backup policy is enabled. Defaults to true.",
+    "default": "true",
+    "required": false
+  },
+  {
+    "name": "monthly_backups_to_keep",
+    "type": "number",
+    "description": "(Required) The number of monthly backups to keep. Defaults to 1.",
+    "default": "1",
+    "required": false
+  },
+  {
+    "name": "tags",
+    "type": "map(string)",
+    "description": "(Optional) Tags of the resource.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "weekly_backups_to_keep",
+    "type": "number",
+    "description": "(Required) The number of weekly backups to keep. Defaults to 1.",
+    "default": "1",
+    "required": false
+  }
+]

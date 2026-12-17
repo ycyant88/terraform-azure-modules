@@ -1,0 +1,72 @@
+[
+  {
+    "name": "encryption_type",
+    "type": "string",
+    "description": "(Optional) Specifies the encryption type of the volume.",
+    "default": "\"Single\"",
+    "required": false
+  },
+  {
+    "name": "qos_type",
+    "type": "string",
+    "description": "(Optional) Specifies the QoS type of the volume.",
+    "default": "\"Auto\"",
+    "required": false
+  },
+  {
+    "name": "size",
+    "type": "number",
+    "description": "  (Required) The size of the capacity pool in bytes. Default is 4 TiB (4398046511104 bytes).\n  \n  You can only take advantage of the 1-TiB minimum if all the volumes in the capacity pool are using Standard network features. \"\n",
+    "default": "4398046511104",
+    "required": false
+  },
+  {
+    "name": "tags",
+    "type": "map(string)",
+    "description": "(Optional) Tags of the resource.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "name",
+    "type": "string",
+    "description": "(Required) The name of the capacity pool.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "cool_access",
+    "type": "bool",
+    "description": "(Optional) Specifies whether the volume is cool access enabled. Default is false.",
+    "default": "false",
+    "required": false
+  },
+  {
+    "name": "enable_telemetry",
+    "type": "bool",
+    "description": "This variable controls whether or not telemetry is enabled for the module.\nFor more information see <https://aka.ms/avm/telemetryinfo>.\nIf it is set to false, then no telemetry will be collected.\n",
+    "default": "true",
+    "required": false
+  },
+  {
+    "name": "service_level",
+    "type": "string",
+    "description": "(Optional) The service level of the capacity pool. Defaults to 'Standard'.",
+    "default": "\"Standard\"",
+    "required": false
+  },
+  {
+    "name": "account",
+    "type": "object({\n    resource_id = string\n  })",
+    "description": "  (Required) The Azure NetApp Files Account Resource ID, into which the capacity pool will be created.\n\n  - resource_id - The Azure NetApp Files Account Resource ID.\n",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "location",
+    "type": "string",
+    "description": "Azure region where the resource should be deployed.",
+    "default": "",
+    "required": true
+  }
+]

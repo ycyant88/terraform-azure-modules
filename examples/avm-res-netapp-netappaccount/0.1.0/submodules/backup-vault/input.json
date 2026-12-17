@@ -1,0 +1,37 @@
+[
+  {
+    "name": "enable_telemetry",
+    "type": "bool",
+    "description": "This variable controls whether or not telemetry is enabled for the module.\nFor more information see <https://aka.ms/avm/telemetryinfo>.\nIf it is set to false, then no telemetry will be collected.\n",
+    "default": "true",
+    "required": false
+  },
+  {
+    "name": "tags",
+    "type": "map(string)",
+    "description": "(Optional) Tags of the resource.",
+    "default": "null",
+    "required": false
+  },
+  {
+    "name": "account",
+    "type": "object({\n    resource_id = string\n  })",
+    "description": "  (Required) The Azure NetApp Files Account Resource ID, into which the Backup Vault will be created.\n\n  - resource_id - The Azure NetApp Files Account Resource ID.\n",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "location",
+    "type": "string",
+    "description": "Azure region where the resource should be deployed.",
+    "default": "",
+    "required": true
+  },
+  {
+    "name": "name",
+    "type": "string",
+    "description": "(Required) The name of the backup vault.",
+    "default": "",
+    "required": true
+  }
+]

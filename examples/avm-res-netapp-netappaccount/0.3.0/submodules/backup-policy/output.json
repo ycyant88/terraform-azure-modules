@@ -1,0 +1,10 @@
+[
+  {
+    "name": "name",
+    "description": "The name of the Azure NetApp Files Backup Policy."
+  },
+  {
+    "name": "resource_id",
+    "description": "The Azure NetApp Files Backup Policy Resource ID."
+  }
+]

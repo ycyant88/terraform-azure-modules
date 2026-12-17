@@ -1,0 +1,21 @@
+module "avm-res-cognitiveservices-account" {
+  source                     = "Azure/avm-res-cognitiveservices-account/azurerm"
+  version                    = "0.15.1"
+  dynamic_throttling_enabled = var.dynamic_throttling_enabled
+  enable_telemetry           = var.enable_telemetry
+  ignore_body_changes        = var.ignore_body_changes
+  location                   = var.location
+  lock_id                    = var.lock_id
+  model                      = var.model
+  model_provider_data        = var.model_provider_data
+  name                       = var.name
+  parent_id                  = var.parent_id
+  rai_policy_name            = var.rai_policy_name
+  resource_types             = var.resource_types
+  retry                      = var.retry
+  scale                      = var.scale
+  spillover_deployment_name  = var.spillover_deployment_name
+  tags                       = var.tags
+  timeouts                   = var.timeouts
+  version_upgrade_option     = var.version_upgrade_option
+}

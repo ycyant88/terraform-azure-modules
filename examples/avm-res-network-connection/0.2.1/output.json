@@ -1,0 +1,6 @@
+[
+  {
+    "name": "resource_id",
+    "description": "The full Azure resource ID of the Virtual Network Gateway Connection."
+  }
+]

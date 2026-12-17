@@ -1,0 +1,26 @@
+[
+  {
+    "name": "backup_policies_resource_ids",
+    "description": "The Resource IDs of the Azure Netapp Files Account Backup Policies in a map alongside the map key specified in `var.backup_policies`"
+  },
+  {
+    "name": "backup_vaults_resource_ids",
+    "description": "The Resource IDs of the Azure Netapp Files Account Backup Vaults in a map alongside the map key specified in `var.backup_vaults`"
+  },
+  {
+    "name": "name",
+    "description": "The name of the Azure Netapp Files Account"
+  },
+  {
+    "name": "resource_id",
+    "description": "The Resource ID of the Azure Netapp Files Account"
+  },
+  {
+    "name": "snapshot_policies_resource_ids",
+    "description": "The Resource IDs of the Azure Netapp Files Account Snapshot Policies in a map alongside the map key specified in `var.snapshot_policies`"
+  },
+  {
+    "name": "volumes_resource_ids",
+    "description": "The Resource IDs of the Azure Netapp Files Volumes in a map alongside the map key specified in `var.volumes`"
+  }
+]
